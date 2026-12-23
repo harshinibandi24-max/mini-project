@@ -12,6 +12,7 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
         return;
     }
 
-    alert("Login page is working! Authentication will be connected next.");
+    // Redirect user according to selected role
+    window.location.href = "dashboard.html?role=" + role;
 
 });
