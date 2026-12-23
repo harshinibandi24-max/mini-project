@@ -4,44 +4,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Task Manager Dashboard</title>
+    <title>Student Task Manager</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .login-container {
+            width: 90%;
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .task-form {
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .task-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .task-form button, .task-item button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #6c4caf;
+            color: white;
+            cursor: pointer;
+        }
+
+        .task-item {
+            background: #f3f0ff;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .task-item button {
+            background: #28a745;
+        }
+
+        .task-item .delete-btn {
+            background: #dc3545;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .logout-btn {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
 </head>
+
 <body>
 
-    <div class="login-container">
-        <h1>Student Task Manager</h1>
-        <h2 id="welcome">Welcome!</h2>
-        <p id="roleDescription"></p>
+<div class="login-container">
 
-        <div id="dashboardContent"></div>
+    <h1>Student Task Manager</h1>
+    <h2 id="welcome">Welcome!</h2>
+    <p id="roleDescription"></p>
 
-        <button onclick="logout()">Logout</button>
+    <hr>
+
+    <h2>Add a New Task</h2>
+
+    <div class="task-form">
+        <input type="text" id="taskInput" placeholder="Enter task name">
+
+        <label for="dueDate">Due Date:</label>
+        <input type="date" id="dueDate">
+
+        <button onclick="addTask()">Add Task</button>
     </div>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const role = params.get("role");
+    <hr>
 
-        const roles = {
-            admin: ["Admin Dashboard", "Manage users, teachers and student tasks."],
-            teacher: ["Teacher Dashboard", "Create assignments and monitor student progress."],
-            student: ["Student Dashboard", "View assignments and manage your tasks."],
-            parent: ["Parent Dashboard", "Monitor your child's tasks and progress."],
-            cr: ["Class Representative Dashboard", "Coordinate class assignments and reminders."]
-        };
+    <h2>My Tasks</h2>
 
-        if (!roles[role]) {
-            window.location.href = "index.html";
-        } else {
-            document.getElementById("welcome").textContent = roles[role][0];
-            document.getElementById("roleDescription").textContent = roles[role][1];
+    <div id="taskList"></div>
+
+    <br>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role");
+
+    const roles = {
+        admin: ["Admin Dashboard", "Manage users, teachers and student tasks."],
+        teacher: ["Teacher Dashboard", "Create assignments and monitor student progress."],
+        student: ["Student Dashboard", "View assignments and manage your tasks."],
+        parent: ["Parent Dashboard", "Monitor your child's tasks and progress."],
+        cr: ["Class Representative Dashboard", "Coordinate class assignments and reminders."]
+    };
+
+    if (!roles[role]) {
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("welcome").textContent = roles[role][0];
+        document.getElementById("roleDescription").textContent = roles[role][1];
+    }
+
+    let tasks = JSON.parse(localStorage.getItem("studentTasks")) || [];
+
+    function displayTasks() {
+        const taskList = document.getElementById("taskList");
+        taskList.innerHTML = "";
+
+        if (tasks.length === 0) {
+            taskList.textContent = "No tasks added yet.";
+            return;
         }
 
-        function logout() {
-            window.location.href = "index.html";
+        tasks.forEach(function(task, index) {
+            const item = document.createElement("div");
+            item.className = "task-item";
+
+            const name = document.createElement("h3");
+            name.textContent = task.name;
+            if (task.completed) {
+                name.className = "completed";
+            }
+
+            const date = document.createElement("p");
+            date.textContent = "Due Date: " + (task.date || "Not specified");
+
+            const status = document.createElement("p");
+            status.textContent = task.completed ? "Status: Completed" : "Status: Pending";
+
+            const completeButton = document.createElement("button");
+            completeButton.textContent = task.completed ? "Undo" : "Mark Completed";
+            completeButton.onclick = function() {
+                tasks[index].completed = !tasks[index].completed;
+                saveTasks();
+            };
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
+            deleteButton.onclick = function() {
+                tasks.splice(index, 1);
+                saveTasks();
+            };
+
+            item.appendChild(name);
+            item.appendChild(date);
+            item.appendChild(status);
+            item.appendChild(completeButton);
+            item.appendChild(deleteButton);
+
+            taskList.appendChild(item);
+        });
+    }
+
+    function addTask() {
+        const taskName = document.getElementById("taskInput").value.trim();
+        const dueDate = document.getElementById("dueDate").value;
+
+        if (taskName === "") {
+            alert("Please enter a task name!");
+            return;
         }
-    </script>
+
+        tasks.push({
+            name: taskName,
+            date: dueDate,
+            completed: false
+        });
+
+        document.getElementById("taskInput").value = "";
+        document.getElementById("dueDate").value = "";
+
+        saveTasks();
+    }
+
+    function saveTasks() {
+        localStorage.setItem("studentTasks", JSON.stringify(tasks));
+        displayTasks();
+    }
+
+    function logout() {
+        window.location.href = "index.html";
+    }
+
+    displayTasks();
+</script>
 
 </body>
 </html>
