@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Student Task Manager</h1>
+        <h2 id="welcome">Welcome!</h2>
+        <p id="roleDescription"></p>
+
+        <div id="dashboardContent"></div>
+
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const role = params.get("role");
+
+        const roles = {
+            admin: ["Admin Dashboard", "Manage users, teachers and student tasks."],
+            teacher: ["Teacher Dashboard", "Create assignments and monitor student progress."],
+            student: ["Student Dashboard", "View assignments and manage your tasks."],
+            parent: ["Parent Dashboard", "Monitor your child's tasks and progress."],
+            cr: ["Class Representative Dashboard", "Coordinate class assignments and reminders."]
+        };
+
+        if (!roles[role]) {
+            window.location.href = "index.html";
+        } else {
+            document.getElementById("welcome").textContent = roles[role][0];
+            document.getElementById("roleDescription").textContent = roles[role][1];
+        }
+
+        function logout() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
