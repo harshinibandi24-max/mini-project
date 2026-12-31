@@ -5,82 +5,232 @@
     box-sizing: border-box;
 }
 
-body {
+.auth-page {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+    background: #f4f5f9;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 30px;
 }
+
+.auth-container {
+    width: 100%;
+    max-width: 1250px;
+    min-height: 650px;
+    display: flex;
+    flex-direction: row;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.12);
+}
+
+.brand-panel {
+    width: 52%;
+    background: #1746b5;
+    color: white;
+    padding: 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    background: white;
+    color: #1746b5;
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    font-size: 45px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.brand-panel h1 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.brand-description {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.features p {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.auth-panel {
+    width: 48%;
+    padding: 60px 55px;
+    background: white;
+}
+
+.tabs {
+    display: flex;
+    gap: 35px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 45px;
+}
+
+.auth-panel .tab {
+    width: auto;
+    padding: 12px 20px;
+    background: transparent;
+    color: #555;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.auth-panel .tab.active {
+    color: #1746b5;
+    border-bottom: 3px solid #1746b5;
+}
+
+.auth-panel h2 {
+    font-size: 30px;
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.auth-panel label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.auth-panel input,
+.auth-panel select {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 22px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.auth-panel input:focus,
+.auth-panel select:focus {
+    outline: none;
+    border-color: #1746b5;
+}
+
+.auth-panel .main-btn {
+    width: 100%;
+    padding: 16px;
+    background: #1746b5;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.auth-panel .main-btn:hover {
+    background: #10358e;
+}
+
+/* Dashboard styles */
 
 .login-container {
     background: white;
-    width: 400px;
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
     padding: 35px;
     border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
     text-align: center;
 }
 
-h1 {
+.login-container h1 {
     color: #4338ca;
-    font-size: 25px;
-    margin-bottom: 10px;
 }
 
 .login-container p {
     color: #666;
-    margin-bottom: 25px;
 }
 
-h2 {
-    color: #333;
-    margin-bottom: 20px;
-}
-
-form {
+.task-form {
+    margin: 25px 0;
     text-align: left;
 }
 
-label {
-    display: block;
-    margin-bottom: 8px;
-    color: #333;
-    font-weight: bold;
-}
-
-input, select {
+.task-form input {
     width: 100%;
     padding: 12px;
-    margin-bottom: 18px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 14px;
+    margin: 8px 0;
 }
 
-input:focus, select:focus {
-    outline: none;
-    border-color: #4338ca;
-}
-
-button {
-    width: 100%;
-    padding: 13px;
-    background: #4338ca;
+.task-form button,
+.task-item button {
+    padding: 10px 15px;
+    margin: 5px;
+    background: #1746b5;
     color: white;
     border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+    border-radius: 6px;
 }
 
-button:hover {
-    background: #312e81;
+.task-item {
+    background: #f3f0ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 
-.register {
-    margin-top: 22px;
-    font-size: 13px;
+.task-item .delete-btn {
+    background: #dc3545;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.logout-btn {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+}
+
+@media (max-width: 800px) {
+    .auth-page {
+        padding: 15px;
+    }
+
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .brand-panel,
+    .auth-panel {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+    .brand-panel h1 {
+        font-size: 28px;
+    }
 }
