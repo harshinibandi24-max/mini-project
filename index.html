@@ -7,42 +7,118 @@
     <title>Student Task Manager</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="auth-page">
 
-    <div class="login-container">
+    <div class="auth-container">
 
-        <h1>Student Task Manager</h1>
-        <p>Manage your tasks. Achieve your goals.</p>
+        <!-- Left Blue Section -->
+        <div class="brand-panel">
 
-        <h2>Welcome Back!</h2>
+            <div class="logo">✓</div>
 
-        <form id="loginForm">
+            <h1>Student Task Manager</h1>
 
-            <label>Select Your Role</label>
-            <select id="role" required>
-                <option value="">Choose Role</option>
-                <option value="admin">Admin</option>
-                <option value="teacher">Teacher</option>
-                <option value="student">Student</option>
-                <option value="parent">Hod</option>
-                <option value="cr">Class Representative</option>
-            </select>
+            <p class="brand-description">
+                Organize your studies, manage your tasks and achieve
+                your goals.
+            </p>
 
-            <label>Email Address</label>
-            <input type="email" id="email"
-                   placeholder="Enter your email" required>
+            <div class="features">
+                <p>✓ Manage your daily tasks</p>
+                <p>✓ Track your progress</p>
+                <p>✓ Stay organized and productive</p>
+            </div>
 
-            <label>Password</label>
-            <input type="password" id="password"
-                   placeholder="Enter your password" required>
+        </div>
 
-            <button type="submit">Login</button>
+        <!-- Right Login Section -->
+        <div class="auth-panel">
 
-        </form>
+            <div class="tabs">
+                <button type="button" id="loginTab"
+                    class="tab active" onclick="showLogin()">
+                    Login
+                </button>
 
-        <p class="register">
-            Student Task Manager © 2026
-        </p>
+                <button type="button" id="registerTab"
+                    class="tab" onclick="showRegister()">
+                    Register
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginSection">
+
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Login to access your dashboard.</p>
+
+                <form id="loginForm">
+
+                    <label>Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <input type="password" id="password"
+                        placeholder="Enter your password" required>
+
+                    <label>Select Your Role</label>
+                    <select id="role" required>
+                        <option value="">Choose Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                        <option value="parent">Parent</option>
+                        <option value="cr">Class Representative</option>
+                    </select>
+
+                    <button type="submit" class="main-btn">
+                        Login
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerSection" style="display:none;">
+
+                <h2>Create Account</h2>
+                <p class="subtitle">Register to manage your tasks.</p>
+
+                <form id="registerForm">
+
+                    <label>Full Name</label>
+                    <input type="text" id="regName"
+                        placeholder="Enter your name" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail"
+                        placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <input type="password" id="regPassword"
+                        placeholder="Create a password" required>
+
+                    <label>Select Your Role</label>
+                    <select id="regRole" required>
+                        <option value="">Choose Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                        <option value="parent">Parent</option>
+                        <option value="cr">Class Representative</option>
+                    </select>
+
+                    <button type="submit" class="main-btn">
+                        Register
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
     </div>
 
